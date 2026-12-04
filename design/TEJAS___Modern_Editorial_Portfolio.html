@@ -1,0 +1,770 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEJAS — Modern Editorial Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cc0bca03d460220d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#F8F7F3',
+        'racing-red': '#C62828',
+        'charcoal-black': '#242424',
+        'soft-grey': '#E8E6E0',
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEBEE',
+        'on-primary-container': '#4E0B0B',
+        'surface': '#F8F7F3',
+        'on-surface': '#242424',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#E8E6E0',
+        'surface-container-high': '#D8D5CD',
+        'on-surface-variant': '#52524E',
+        'outline': '#787670',
+        'outline-variant': '#DCDAD3',
+        'charcoal-surface': '#242424',
+        'on-charcoal-surface': '#F8F7F3',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '82px', letterSpacing: '-2.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '350ms',
+        'stripe-sweep': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'stripe-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-zoom': 'cubic-bezier(0.2, 0, 0, 1)',
+        'stripe-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes stripeGlide {
+      0% { transform: translateX(-12%); opacity: 0.7; }
+      50% { transform: translateX(0%); opacity: 1; }
+      100% { transform: translateX(-12%); opacity: 0.7; }
+    }
+    .abstract-stripe-motion {
+      animation: stripeGlide 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-section {
+      animation: fadeUp 0.6s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .abstract-stripe-motion,
+      .reveal-section {
+        animation: none;
+        transform: none;
+        opacity: 1;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Sticky Minimal Navigation -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+      <!-- Modern Brand Wordmark + Minimal Racing Stripe Mark -->
+      <a href="#home" class="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="flex items-center gap-1" aria-hidden="true">
+          <span class="w-1.5 h-6 bg-primary transition-transform duration-state-change group-hover:scale-y-110"></span>
+          <span class="w-0.5 h-6 bg-on-surface"></span>
+        </span>
+        <span class="font-headline text-headline-md text-on-surface tracking-tight uppercase" data-design-text-token="headline-md">TEJAS</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#home" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-md">Home</a>
+        <a href="#about" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-md">About</a>
+        <a href="#projects" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-md">Projects</a>
+        <a href="#skills" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-md">Skills</a>
+        <a href="#education" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-md">Education</a>
+        <a href="#contact" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-md">Contact</a>
+
+        <a href="#contact" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="ml-gutter-sm inline-flex items-center justify-center px-5 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase rounded-sm transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md">Let&#39;s Talk</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <div class="flex lg:hidden items-center gap-gutter-sm">
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-low text-on-surface border border-outline-variant rounded-sm transition-colors duration-state-change hover:border-on-surface">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="#home" class="mobile-nav-link py-2.5 px-3 border border-outline-variant rounded-sm font-label text-label-md text-on-surface hover:border-primary hover:text-primary" data-design-text-token="label-md">Home</a>
+        <a href="#about" class="mobile-nav-link py-2.5 px-3 border border-outline-variant rounded-sm font-label text-label-md text-on-surface hover:border-primary hover:text-primary" data-design-text-token="label-md">About</a>
+        <a href="#projects" class="mobile-nav-link py-2.5 px-3 border border-outline-variant rounded-sm font-label text-label-md text-on-surface hover:border-primary hover:text-primary" data-design-text-token="label-md">Projects</a>
+        <a href="#skills" class="mobile-nav-link py-2.5 px-3 border border-outline-variant rounded-sm font-label text-label-md text-on-surface hover:border-primary hover:text-primary" data-design-text-token="label-md">Skills</a>
+        <a href="#education" class="mobile-nav-link py-2.5 px-3 border border-outline-variant rounded-sm font-label text-label-md text-on-surface hover:border-primary hover:text-primary" data-design-text-token="label-md">Education</a>
+        <a href="#contact" class="mobile-nav-link py-2.5 px-3 border border-outline-variant rounded-sm font-label text-label-md text-on-surface hover:border-primary hover:text-primary" data-design-text-token="label-md">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION — Typography-Led with Abstract Motorsport Motif
+         ========================================================= -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-center border-b border-outline-variant overflow-hidden py-section">
+      <!-- Abstract Racing Stripe Crossing Composition -->
+      <div class="w-full overflow-hidden mb-gutter-xl" aria-hidden="true">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex items-center gap-gutter-md">
+          <div class="h-2.5 w-36 md:w-64 bg-primary abstract-stripe-motion"></div>
+          <div class="h-0.5 flex-1 bg-outline-variant"></div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl reveal-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <!-- Majority Typography Column (9 cols) -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+            <p class="font-label text-label-lg text-primary uppercase" data-design-text-token="label-lg">
+              TEJAS — PORTFOLIO
+            </p>
+
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight text-balance" data-design-text-token="display-xl">
+              DRIVEN BY CURIOSITY. BUILT FOR INNOVATION.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Computer Science &amp; Engineering | Artificial Intelligence &amp; Machine Learning
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary font-label text-label-lg uppercase rounded-sm border border-primary transition-colors duration-state-change hover:bg-on-surface hover:border-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">EXPLORE MY WORK</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-on-surface font-label text-label-lg uppercase rounded-sm border border-on-surface transition-colors duration-state-change hover:bg-on-surface hover:text-on-charcoal-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+                <span data-design-text-token="label-lg">GET IN TOUCH</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Abstract Geometric Speed Lines & Motion Motif (3 cols) -->
+          <div class="lg:col-span-3 flex lg:justify-end">
+            <svg class="w-48 h-48 md:w-64 md:h-64 text-on-surface" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <!-- Outer Geometric Precision Ring -->
+              <circle cx="120" cy="120" r="96" stroke="#E8E6E0" stroke-width="2"></circle>
+              <path d="M120 24 A96 96 0 0 1 216 120" stroke="#C62828" stroke-width="4" stroke-linecap="square"></path>
+              <!-- Geometric Speed Lines -->
+              <line x1="24" y1="100" x2="160" y2="100" stroke="#242424" stroke-width="2"></line>
+              <line x1="48" y1="120" x2="208" y2="120" stroke="#C62828" stroke-width="4"></line>
+              <line x1="72" y1="140" x2="184" y2="140" stroke="#242424" stroke-width="2"></line>
+              <!-- Minimal Apex Indicator -->
+              <rect x="114" y="114" width="12" height="12" fill="#242424"></rect>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT SECTION — Clean Editorial Layout (No Images)
+         ========================================================= -->
+    <section id="about" class="py-section border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Heading Column (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="w-12 h-1 bg-primary" aria-hidden="true"></div>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              BEHIND THE IDEAS.
+            </h2>
+          </div>
+
+          <!-- Right Editorial Text Column (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <p class="font-body text-body-lg text-on-surface leading-relaxed text-pretty" data-design-text-token="body-lg">
+              I&#39;m a second-year B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at REVA University, Bengaluru. I am fascinated by the intersection of technology, creativity, and business.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant leading-relaxed text-pretty" data-design-text-token="body-md">
+              I enjoy exploring ideas, developing digital experiences, and turning concepts into practical products. My long-term ambition is to build meaningful technology ventures.
+            </p>
+
+            <!-- Clean Key Facts Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-outline-variant">
+              <div class="flex flex-col gap-1 border-l-2 border-primary pl-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Program</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">B.Tech CSE (AI &amp; ML)</span>
+              </div>
+              <div class="flex flex-col gap-1 border-l-2 border-outline-variant pl-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">University</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">REVA University</span>
+              </div>
+              <div class="flex flex-col gap-1 border-l-2 border-outline-variant pl-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Graduation</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Expected 2029</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS SECTION — SELECTED WORK (Abstract Graphic Cards)
+         ========================================================= -->
+    <section id="projects" class="py-section border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <div class="w-12 h-1 bg-primary" aria-hidden="true"></div>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+            SELECTED WORK.
+          </h2>
+        </div>
+
+        <!-- Asymmetric Editorial Project Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- PROJECT 01 — CAMPUSPULSE (Featured Full-Width Editorial Card) -->
+          <article class="lg:col-span-12 group bg-surface border border-outline-variant rounded-md p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center transition-colors duration-state-change hover:border-on-surface">
+            <!-- Abstract Geometric Graphic (5 cols) -->
+            <div class="lg:col-span-5 bg-surface-container rounded-sm p-gutter-xl flex items-center justify-center overflow-hidden">
+              <svg class="w-full h-48 text-on-surface transition-transform duration-image-zoom group-hover:scale-[1.03]" viewBox="0 0 320 180" fill="none" aria-hidden="true">
+                <rect x="20" y="20" width="280" height="140" stroke="#242424" stroke-width="1.5"></rect>
+                <line x1="20" y1="90" x2="300" y2="90" stroke="#DCDAD3" stroke-width="1"></line>
+                <line x1="160" y1="20" x2="160" y2="160" stroke="#DCDAD3" stroke-width="1"></line>
+                <polyline points="40,115 95,115 120,55 155,130 190,70 220,90 280,90" stroke="#C62828" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"></polyline>
+                <circle cx="120" cy="55" r="5" fill="#242424"></circle>
+                <circle cx="190" cy="70" r="5" fill="#C62828"></circle>
+              </svg>
+            </div>
+
+            <!-- Content (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span class="font-display text-display-lg-mobile md:text-display-lg text-primary leading-none tabular-nums" data-design-text-token="display-lg">01</span>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Resource Intelligence</span>
+              </div>
+
+              <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">CampusPulse</h3>
+
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                A campus-focused platform designed to help students discover campus resources and access timely information about facilities, availability, and services.
+              </p>
+
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Campus Platform</span>
+                <span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Architecture in Progress</span>
+              </div>
+
+              <div class="pt-gutter-sm">
+                <button type="button" onclick="openProjectModal(&#39;CampusPulse&#39;, &#39;Real-Time Campus Resource Intelligence Platform&#39;, &#39;A campus-focused platform designed to help students discover campus resources and access timely information about facilities, availability, and services.&#39;, &#39;Status: Active concept and architecture build.&#39;)" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 — MALICIOUS CODE DETECTOR (6 cols) -->
+          <article class="lg:col-span-6 group bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-on-surface">
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Abstract Geometric Scan Graphic -->
+              <div class="bg-surface-container rounded-sm p-gutter-lg flex items-center justify-center overflow-hidden">
+                <svg class="w-full h-40 transition-transform duration-image-zoom group-hover:scale-[1.03]" viewBox="0 0 280 140" fill="none" aria-hidden="true">
+                  <rect x="24" y="20" width="232" height="100" stroke="#242424" stroke-width="1.5"></rect>
+                  <line x1="44" y1="45" x2="180" y2="45" stroke="#242424" stroke-width="3"></line>
+                  <line x1="44" y1="68" x2="230" y2="68" stroke="#C62828" stroke-width="4"></line>
+                  <line x1="44" y1="91" x2="145" y2="91" stroke="#242424" stroke-width="3"></line>
+                  <rect x="210" y="38" width="24" height="14" fill="#C62828"></rect>
+                </svg>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span class="font-display text-display-lg-mobile md:text-display-lg text-primary leading-none tabular-nums" data-design-text-token="display-lg">02</span>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Security Analysis</span>
+              </div>
+
+              <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Malicious Code Detector</h3>
+
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                A web-based security tool that scans user-submitted code and identifies potentially malicious patterns using rule-based pattern matching.
+              </p>
+
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm">HTML5</span>
+                <span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Tailwind CSS</span>
+                <span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <button type="button" onclick="openProjectModal(&#39;Malicious Code Detector&#39;, &#39;Web-Based Code Security Analysis&#39;, &#39;A web-based security tool that scans user-submitted code and identifies potentially malicious patterns using rule-based pattern matching.&#39;, &#39;Technologies: HTML5, Tailwind CSS, JavaScript.&#39;)" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Project</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 03 — SUBSCRIBELY (6 cols) -->
+          <article class="lg:col-span-6 group bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-on-surface">
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Abstract Geometric Cadence Graphic -->
+              <div class="bg-surface-container rounded-sm p-gutter-lg flex items-center justify-center overflow-hidden">
+                <svg class="w-full h-40 transition-transform duration-image-zoom group-hover:scale-[1.03]" viewBox="0 0 280 140" fill="none" aria-hidden="true">
+                  <circle cx="95" cy="70" r="42" stroke="#242424" stroke-width="2"></circle>
+                  <circle cx="140" cy="70" r="42" stroke="#C62828" stroke-width="3"></circle>
+                  <circle cx="185" cy="70" r="42" stroke="#242424" stroke-width="2"></circle>
+                  <circle cx="140" cy="70" r="6" fill="#C62828"></circle>
+                </svg>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span class="font-display text-display-lg-mobile md:text-display-lg text-primary leading-none tabular-nums" data-design-text-token="display-lg">03</span>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Proposed Concept</span>
+              </div>
+
+              <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Subscribely</h3>
+
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                A proposed subscription management platform designed to help users organize recurring subscriptions, monitor renewal dates, and review recurring expenses through a centralized dashboard.
+              </p>
+
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-sm font-label text-label-sm text-primary" data-design-text-token="label-sm">Proposed Concept</span>
+                <span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dashboard Design</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <button type="button" onclick="openProjectModal(&#39;Subscribely&#39;, &#39;Subscription Management Web Application&#39;, &#39;A proposed subscription management platform designed to help users organize recurring subscriptions, monitor renewal dates, and review recurring expenses through a centralized dashboard.&#39;, &#39;Status: Proposed concept.&#39;)" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Project</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SKILLS SECTION — THE TOOLKIT
+         ========================================================= -->
+    <section id="skills" class="py-section border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <div class="w-12 h-1 bg-primary" aria-hidden="true"></div>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+            THE TOOLKIT.
+          </h2>
+        </div>
+
+        <!-- Refined Typographic Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="w-3 h-3 bg-primary rounded-full" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Programming</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">C++</h3>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="w-3 h-3 bg-on-surface rounded-full" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Web</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">HTML5</h3>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="w-3 h-3 bg-on-surface rounded-full" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Styling</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tailwind CSS</h3>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="w-3 h-3 bg-primary rounded-full" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Logic</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">JavaScript</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EDUCATION SECTION — THE JOURNEY
+         ========================================================= -->
+    <section id="education" class="py-section border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <div class="w-12 h-1 bg-primary" aria-hidden="true"></div>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+            THE JOURNEY.
+          </h2>
+        </div>
+
+        <!-- Modern Timeline with Thin Racing-Red Line -->
+        <div class="relative">
+          <div class="hidden lg:block absolute top-3 left-0 right-0 h-0.5 bg-primary" aria-hidden="true"></div>
+          <div class="lg:hidden absolute top-3 bottom-3 left-3 w-0.5 bg-primary" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg">
+            <!-- 01 -->
+            <article class="relative pl-10 lg:pl-0 lg:pt-10">
+              <span class="absolute top-0 left-0 w-6 h-6 bg-primary rounded-full border-4 border-surface-container-low" aria-hidden="true"></span>
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">2024–2025 Onwards</span>
+                  <h3 class="font-title text-title-lg text-on-surface mt-1" data-design-text-token="title-lg">B.Tech CSE (AI &amp; ML)</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  REVA University, Bengaluru. Expected Graduation: 2029.
+                </p>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="relative pl-10 lg:pl-0 lg:pt-10">
+              <span class="absolute top-0 left-0 w-6 h-6 bg-on-surface rounded-full border-4 border-surface-container-low" aria-hidden="true"></span>
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Pre-University</span>
+                  <h3 class="font-title text-title-lg text-on-surface mt-1" data-design-text-token="title-lg">Second Year PUC</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  60% – Second Year PUC.
+                </p>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="relative pl-10 lg:pl-0 lg:pt-10">
+              <span class="absolute top-0 left-0 w-6 h-6 bg-on-surface rounded-full border-4 border-surface-container-low" aria-hidden="true"></span>
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Secondary School</span>
+                  <h3 class="font-title text-title-lg text-on-surface mt-1" data-design-text-token="title-lg">SSLC</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  61%.
+                </p>
+              </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="relative pl-10 lg:pl-0 lg:pt-10">
+              <span class="absolute top-0 left-0 w-6 h-6 bg-primary rounded-full border-4 border-surface-container-low" aria-hidden="true"></span>
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Certification // 2026</span>
+                  <h3 class="font-title text-title-lg text-on-surface mt-1" data-design-text-token="title-lg">Data Structures &amp; Algorithms in Python</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Udemy, 2026.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RESUME SECTION — THE FULL PROFILE
+         ========================================================= -->
+    <section id="resume" class="py-section border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md max-w-2xl">
+            <div class="w-12 h-1 bg-primary" aria-hidden="true"></div>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              THE FULL PROFILE.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Review Tejas&#39;s academic credentials, technical foundation in C++ and web development, and project work in a clean PDF summary.
+            </p>
+            <p id="resume-status-msg" class="hidden font-label text-label-sm text-primary" role="status" data-design-text-token="label-sm">
+              Resume PDF slot ready — attach your uploaded PDF file to enable direct download.
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <button id="download-resume-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-primary text-on-primary font-label text-label-lg uppercase rounded-sm border border-primary transition-colors duration-state-change hover:bg-on-surface hover:border-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">DOWNLOAD RESUME</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION — LET'S BUILD SOMETHING.
+         ========================================================= -->
+    <section id="contact" class="py-section bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <div class="w-12 h-1 bg-primary" aria-hidden="true"></div>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+            LET&#39;S BUILD SOMETHING.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            Have an idea, an opportunity, or simply want to connect? Let&#39;s talk.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Contact Details (5 cols) -->
+          <div class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Name</dt>
+                <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tejas</dd>
+              </div>
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Email</dt>
+                <dd>
+                  <a href="mailto:tejasrsai@gmail.com" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">tejasrsai@gmail.com</a>
+                </dd>
+              </div>
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Phone</dt>
+                <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">+91 7338537109</dd>
+              </div>
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Location</dt>
+                <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hoskote, Bengaluru, Karnataka</dd>
+              </div>
+            </dl>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+              <a href="mailto:tejasrsai@gmail.com" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary font-label text-label-lg uppercase rounded-sm border border-primary transition-colors duration-state-change hover:bg-on-surface hover:border-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">Email Me</span>
+              </a>
+              <a href="https://github.com/tejasrsai-jpg" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-on-surface font-label text-label-lg uppercase rounded-sm border border-on-surface transition-colors duration-state-change hover:bg-on-surface hover:text-on-charcoal-surface">
+                <span data-design-text-token="label-lg">GitHub</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Minimal Contact Form (7 cols) -->
+          <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-xl">
+            <form id="contact-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Your Name</span>
+                  <input type="text" name="name" required placeholder="Enter your name" class="w-full px-gutter-md py-3 bg-surface-container-low text-on-surface placeholder-outline font-body text-body-md border border-outline-variant rounded-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+                  <input type="email" name="email" required placeholder="you@example.com" inputmode="email" class="w-full px-gutter-md py-3 bg-surface-container-low text-on-surface placeholder-outline font-body text-body-md border border-outline-variant rounded-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Message</span>
+                <textarea name="message" rows="4" required placeholder="Share your idea, opportunity, or note..." class="w-full px-gutter-md py-3 bg-surface-container-low text-on-surface placeholder-outline font-body text-body-md border border-outline-variant rounded-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary font-label text-label-lg uppercase rounded-sm border border-primary transition-colors duration-state-change hover:bg-on-surface hover:border-on-surface">
+                  <span data-design-text-token="label-lg">SEND MESSAGE</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </button>
+                <span id="contact-feedback" class="hidden font-label text-label-sm text-primary" role="status" data-design-text-token="label-sm">
+                  Message staged — reach Tejas directly at tejasrsai@gmail.com.
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-charcoal-surface text-on-charcoal-surface">
+    <div class="w-full h-1 bg-primary" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-1">
+        <span class="font-headline text-headline-md text-on-charcoal-surface uppercase" data-design-text-token="headline-md">TEJAS.</span>
+        <span class="font-body text-body-sm text-surface-container-high" data-design-text-token="body-sm">Built with curiosity. Driven by ideas.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="https://github.com/tejasrsai-jpg" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-charcoal-surface hover:text-primary-container transition-colors duration-state-change" data-design-text-token="label-md">
+          github.com/tejasrsai-jpg
+        </a>
+        <span class="w-px h-4 bg-outline" aria-hidden="true"></span>
+        <span class="font-label text-label-sm text-surface-container-high" data-design-text-token="label-sm">Copyright 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-charcoal-surface/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface border border-on-surface rounded-md max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <div>
+          <span id="modal-subtitle" class="font-label text-label-sm text-primary uppercase block" data-design-text-token="label-sm"></span>
+          <h3 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md"></h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close project details" class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-sm hover:border-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" class="font-body text-body-md text-on-surface" data-design-text-token="body-md"></p>
+      <p id="modal-status" class="font-label text-label-sm text-on-surface-variant bg-surface-container p-gutter-md rounded-sm" data-design-text-token="label-sm"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var menuDrawer = document.getElementById('mobile-nav-drawer');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (menuBtn && menuDrawer) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = menuDrawer.classList.contains('hidden');
+          menuDrawer.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          if (menuIcon) menuIcon.textContent = isHidden ? 'close' : 'menu';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            menuDrawer.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      var downloadBtn = document.getElementById('download-resume-btn');
+      var resumeMsg = document.getElementById('resume-status-msg');
+      if (downloadBtn && resumeMsg) {
+        downloadBtn.addEventListener('click', function () {
+          resumeMsg.classList.remove('hidden');
+        });
+      }
+
+      var contactForm = document.getElementById('contact-form');
+      var contactFeedback = document.getElementById('contact-feedback');
+      if (contactForm && contactFeedback) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          contactFeedback.classList.remove('hidden');
+        });
+      }
+
+      var modal = document.getElementById('project-modal');
+      var closeModalBtn = document.getElementById('close-modal-btn');
+      window.openProjectModal = function (title, subtitle, desc, status) {
+        if (!modal) return;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-subtitle').textContent = subtitle;
+        document.getElementById('modal-desc').textContent = desc;
+        document.getElementById('modal-status').textContent = status;
+        modal.classList.remove('hidden');
+      };
+      if (closeModalBtn && modal) {
+        closeModalBtn.addEventListener('click', function () {
+          modal.classList.add('hidden');
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
